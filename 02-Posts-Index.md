@@ -16,8 +16,6 @@ class PostsController < ApplicationController
 end
 ```
 
-R
-
 Now let's create the view itself. We'll  first need to create a new directory:
 _app/views/posts_
 
@@ -66,7 +64,7 @@ Add to the `create_table` block as follows:
 ```
 
 ```shell
-$ bundle exec rake db:migrate
+$ bin/rake db:migrate
 == 20141028190724 CreatePosts: migrating ======================================
 -- create_table(:posts)
    -> 0.0242s
@@ -77,11 +75,24 @@ Let's check out the table we just created. First, open a _psql_ session.
 
 ```shell
 $ psql -d elevennit_development
+```
+
+OR
+
+```shell
+$ bin/rails dbconsole
+```
+
+You should see a `psql` prompt.
+
+```shell
 psql (9.3.2)
 Type "help" for help.
 
 elevennit_development=#
 ```
+
+OR
 
 At the prompt, use the `\d` command to show all tables and similar objects in the _elevennit_development_ database.
 
@@ -217,7 +228,7 @@ For the moment, our model doesn't need to be any more complicated than that. Tha
 Let's give it a shot. First, open a Rails console.
 
 ```shell
-$ bundle exec rails console
+$ bin/rails console
 Loading development environment (Rails 4.1.6)
 2.1.2 :001 >
 ```
