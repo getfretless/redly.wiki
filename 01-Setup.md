@@ -95,3 +95,5 @@ $ git diff
 $ git add .
 $ git commit -m "Add Bootstrap, Rails 12factor, and Pry."
 ```
+
+### [[Next: Posts#index|02 Posts Index]]
