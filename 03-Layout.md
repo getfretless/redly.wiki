@@ -48,7 +48,7 @@ Create a new file in _app/assets/stylesheets_ called _style.css.scss_. This file
 
 Put the following in your custom stylesheet:
 
-_app/assets/stylesheets/style.css.scss_
+_app/assets/stylesheets/style.scss_
 ```scss
 .container {
   width: 100% !important;
@@ -168,3 +168,5 @@ Now it looks acceptible. Let's go ahead and replace that "header" and "footer" p
 We'll leave the "sidebar" placeholder as-is for the moment.
 
 This leaves us with something that looks more-or-less how we want it. We have a way to view all existing `Post` records, but the only way to create and edit those posts is via the console. Time to fix that.
+
+### [[Next: Posts#new|04 Posts New]]
