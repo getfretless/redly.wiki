@@ -141,7 +141,7 @@ elevennit_development=# \q
 and rollback the migration.
 
 ```shell
-$ bundle exec rake db:rollback
+$ bin/rails rake db:rollback
 == 20141028190724 CreatePosts: reverting ======================================
 -- drop_table(:posts)
    -> 0.0017s
@@ -164,7 +164,7 @@ If you'd like to allow _titles_ to be longer or shorter than 255 characters, you
 Now let's run the migration again.
 
 ```shell
-bundle exec rake db:migrate
+bin/rails rake db:migrate
 == 20141028190724 CreatePosts: migrating ======================================
 -- create_table(:posts)
    -> 0.0050s
@@ -230,24 +230,24 @@ Let's give it a shot. First, open a Rails console.
 ```shell
 $ bin/rails console
 Loading development environment (Rails 4.1.6)
-2.1.2 :001 >
+2.2.2 :001 >
 ```
 
 Let's instantiate a new, empty `Post` object. If all is well, we'll see that the new object contains all of the expected properties with _nil_ values.
 
 ```shell
-2.1.2 :001 > post = Post.new
+2.2.2 :001 > post = Post.new
  => #<Post id: nil, title: nil, link: nil, body: nil, created_at: nil, updated_at: nil>
 ```
 
 Let's give our post values for `title`, `link`, and `body`.
 
 ```shell
-2.1.2 :002 > post.title = "TIL there's an immersive coding experience in Indy."
+2.2.2 :002 > post.title = "TIL there's an immersive coding experience in Indy."
  => "TIL there's an immersive coding experience in Indy."
-2.1.2 :003 > post.link = 'https://elevenfifty.com/'
+2.2.2 :003 > post.link = 'https://elevenfifty.com/'
  => "https://elevenfifty.com/"
-2.1.2 :004 > post.body = 'You should totally check this out. They have a T. rex skull.'
+2.2.2 :004 > post.body = 'You should totally check this out. They have a T. rex skull.'
  => "You should totally check this out. They have a T. rex skull."
 ```
 
@@ -256,14 +256,14 @@ As always, the return value of each Ruby statement should appear after you hit _
 Let's have a look at our post in its current state. We should see that the value for `title`, `link`, and `body` are no longer _nil_.
 
 ```shell
-2.1.2 :005 > post
+2.2.2 :005 > post
  => #<Post id: nil, title: "TIL there's an immersive coding experience in Indy...", link: "https://elevenfifty.com/", body: "You should totally check this out. They have a T. ...", created_at: nil, updated_at: nil>
 ```
 
 Now let's save it!
 
 ```shell
-2.1.2 :007 > post.save
+2.2.2 :007 > post.save
    (0.2ms)  BEGIN
   SQL (1.6ms)  INSERT INTO "posts" ("body", "created_at", "link", "title", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"  [["body", "You should totally check this out. They have a T. rex skull."], ["created_at", "2014-10-29 18:40:38.373217"], ["link", "https://elevenfifty.com/"], ["title", "TIL there's an immersive coding experience in Indy."], ["updated_at", "2014-10-29 18:40:38.373217"]]
    (1.1ms)  COMMIT
@@ -273,14 +273,14 @@ Now let's save it!
 A successful call to `save` will return _true_. Let's check out our post again.
 
 ```shell
-2.1.2 :008 > post
+2.2.2 :008 > post
  => #<Post id: 1, title: "TIL there's an immersive coding experience in Indy...", link: "https://elevenfifty.com/", body: "You should totally check this out. They have a T. ...", created_at: "2014-10-29 18:40:38", updated_at: "2014-10-29 18:40:38">
 ```
 
 And if we retrieve _all_ posts, we'll see that record as well.
 
 ```shell
-2.1.2 :009 > Post.all
+2.2.2 :009 > Post.all
   Post Load (0.4ms)  SELECT "posts".* FROM "posts"
  => #<ActiveRecord::Relation [#<Post id: 1, title: "TIL there's an immersive coding experience in Indy...", link: "https://elevenfifty.com/", body: "You should totally check this out. They have a T. ...", created_at: "2014-10-29 18:40:38", updated_at: "2014-10-29 18:40:38">]>
 ```
@@ -322,7 +322,7 @@ Ultimately, posts will be links _or_ text posts. So we'll let them submit values
 Remember that you can create posts with a one-liner:
 
 ```shell
-2.1.2 :010 > Post.create title: "It's Google!", link: 'http://google.com'
+2.2.2 :010 > Post.create title: "It's Google!", link: 'http://google.com'
 ```
 
 `Post.create` even saves the record to the database.
@@ -358,7 +358,7 @@ The time shows up in UTC format, so it reads something like `submitted at 2014-1
 
 Rails includes a helper called `time_ago_in_words`. We can pass any `Time` object—such as `post.created_at`—and it will return a string describing how long ago it was. Let's try it out in the console.
 
-If you already have the console running, go ahead and quit (type `exit`) and start it back up with `bundle exec rails console`. We've made some changes to our bundle since we last started it up.
+If you already have the console running, go ahead and quit (type `exit`) and start it back up with `bin/rails rails console`. We've made some changes to our bundle since we last started it up.
 
 ```ruby
 [1] pry(main)> time_ago_in_words Time.now
@@ -431,3 +431,5 @@ Let's also add a `class` to the list containing the posts. We'll ultimately want
 ```erb
 <ul class="posts">
 ```
+
+### [[Next: Layout|03 Layout]]
