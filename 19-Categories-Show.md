@@ -89,3 +89,5 @@ There's something very obviously missing from this page still: Posts. We really 
 ## LAB
 
 Extract post display from _posts/index_ into a partial, and render the partial in _categories/show_ to display only the posts in a particular category.
+
+### [[Next: Posts in Categories Show|19b Categories Show]]
