@@ -9,3 +9,5 @@ We'll have to make some changes in our models, but first we have a database chan
 Create a migration to add any necessary database tables or columns to represent the relationship between posts and categories.
 
 HINT: It's not complicated. At all.
+
+### [[Next: Categories Posts|17b Categories Posts]]
