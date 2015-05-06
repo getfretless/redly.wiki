@@ -149,3 +149,5 @@ Don't forget to check your git status, and maybe even git diff, to make sure you
 $ git add .
 $ git commit -m "Validate that post#title is at most 255 characters long."
 ```
+
+### [[Next: Flash Messages|08 Flash Messages]]
