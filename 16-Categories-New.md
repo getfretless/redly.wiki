@@ -85,3 +85,4 @@ Try out the new form, and check the results in the Rails console. If it looks go
 $ git add .
 $ git commit -m "Create new categories."
 ```
+### [[Next: Categories Posts|17 Categories Posts]]
