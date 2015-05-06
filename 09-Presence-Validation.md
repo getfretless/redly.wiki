@@ -34,3 +34,5 @@ If all is well, let's commit our changes. Don't forget to check your git status,
 $ git add .
 $ git commit -m "Validate presence of post#title."
 ```
+
+### [[Next: Text Posts|10 Text Posts]]
