@@ -104,4 +104,4 @@ $ git add .
 $ git commit -m "Add styles for forms and flash messages."
 ```
 
-### [[Next: Pages Show|12 Pages Show]]
+### [[Next: Posts Show|12 Posts Show]]

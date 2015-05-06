@@ -200,3 +200,5 @@ We can then remove `@post = Post.find params[:id]` from the individual controlle
 $ git add .
 $ git commit -m "Edit and update posts."
 ```
+
+### [[Next: Posts Delete|13 Posts Delete]]
