@@ -10,4 +10,4 @@ Create a migration to add any necessary database tables or columns to represent 
 
 HINT: It's not complicated. At all.
 
-### [[Next: Categories Posts|17b Categories Posts]]
+### [[Next: Categories Posts Migration|17b Categories Posts Migration]]
