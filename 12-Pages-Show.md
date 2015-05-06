@@ -15,8 +15,8 @@ We can mark up the post much like we did on `index`, with the additional markup 
 
 ```erb
 <article class="post">
-    <div class="title"><a href="<%= @post.link %>"><%= @post.title %></a></div>
-    <div class="tagline" title="<%= @post.created_at %>">submitted <%= time_ago_in_words @post.created_at %> ago</div>
+  <div class="title"><a href="<%= @post.link %>"><%= @post.title %></a></div>
+  <div class="tagline" title="<%= @post.created_at %>">submitted <%= time_ago_in_words @post.created_at %> ago</div>
   <% if @post.text? -%>
     <section class="body"><%= @post.body %></section>
   <% end -%>
@@ -70,7 +70,7 @@ Rather than cluttering up our view with an if-else, let's create a helper.
 
 _app/helpers/application_helper.rb_
 ```ruby
-  def post_url(post)
+  def post_link(post)
     return post.link if post.link?
     return post_path(post) if post.text?
   end
@@ -80,7 +80,7 @@ Then we can just make a tiny change in the view.
 
 _app/views/posts/index.html.erb_
 ```erb
-    <div class="title"><a href="<%= post_url(post) %>"><%= post.title %></a></div>
+    <div class="title"><%= link_to post.title, post_link(post) %></div>
 ```
 
 Try click on some text posts and some links. Do they work as expected? If so, let's commit our changes. I'll spare you the lecture about `git diff` and all that.
@@ -91,3 +91,5 @@ $ git commit -m "Add posts/show page."
 ```
 
 Now we have the "CR" portion of "CRUD" handled. Let's knock out the other parts.
+
+### [[Next: Pages Edit|13 Pages Edit]]
