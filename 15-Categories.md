@@ -80,3 +80,4 @@ Try creating some categories from the console. If all is well, go head and commi
 $ git add .
 $ git commit -m "Add Category model."
 ```
+### [[Next: Categories New|16 Categories New]]
