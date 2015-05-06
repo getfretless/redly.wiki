@@ -63,7 +63,7 @@ _app/helpers/application_helper.rb_
 ```ruby
 module ApplicationHelper
   def flash_class(name)
-    alert_type = case name.to_s
+    bootstrap_class = case name.to_s
       when 'notice'  then 'alert-success'
       when 'error'   then 'alert-danger'
       when 'alert'   then 'alert-danger'
@@ -71,7 +71,7 @@ module ApplicationHelper
       when 'warning' then 'alert-warning'
       else "alert-#{name}"
     end
-    alert_type
+    bootstrap_class
   end
 end
 ```
@@ -103,3 +103,5 @@ Let's commit our changes. Don't forget to check your git status, and maybe even 
 $ git add .
 $ git commit -m "Add styles for forms and flash messages."
 ```
+
+### [[Next: Pages Show|12 Pages Show]]
