@@ -74,7 +74,7 @@ $ bin/rake db:migrate
 Let's check out the table we just created. First, open a _psql_ session.
 
 ```shell
-$ psql -d elevennit_development
+$ psql -d redly_development
 ```
 
 OR
@@ -89,15 +89,15 @@ You should see a `psql` prompt.
 psql (9.3.2)
 Type "help" for help.
 
-elevennit_development=#
+redly_development=#
 ```
 
 OR
 
-At the prompt, use the `\d` command to show all tables and similar objects in the _elevennit_development_ database.
+At the prompt, use the `\d` command to show all tables and similar objects in the _redly_development_ database.
 
 ```shell
-elevennit_development=# \d
+redly_development=# \d
                List of relations
  Schema |       Name        |   Type   | Owner
 --------+-------------------+----------+--------
@@ -110,7 +110,7 @@ elevennit_development=# \d
 Now, let's check out the columns of the _posts_ table using the same command with an argument.
 
 ```shell
-elevennit_development=# \d posts
+redly_development=# \d posts
                                      Table "public.posts"
    Column   |            Type             |                     Modifiers
 ------------+-----------------------------+----------------------------------------------------
@@ -135,7 +135,7 @@ We could alter the existing table to make that change, but let's instead undo ou
 Use the `\q` command to exit psql...
 
 ```shell
-elevennit_development=# \q
+redly_development=# \q
 ```
 
 and rollback the migration.
@@ -174,17 +174,17 @@ bin/rails rake db:migrate
 Let's open up _psql_ again and check it out.
 
 ```shell
-$ psql -d elevennit_development
+$ psql -d redly_development
 psql (9.3.2)
 Type "help" for help.
 
-elevennit_development=#
+redly_development=#
 ```
 
 Again, we'll inspect our _posts_ table.
 
 ```shell
-elevennit_development=# \d posts
+redly_development=# \d posts
                                      Table "public.posts"
    Column   |            Type             |                     Modifiers
 ------------+-----------------------------+----------------------------------------------------
@@ -201,7 +201,7 @@ Indexes:
 And we see that the _link_ column now has a limit of 2000. The details of SQL syntax is beyond the scope of this course, but let's use a simple SQL query to confirm that the _posts_ table has no rows. That is, there are no _post_ records in the database.
 
 ```shell
-elevennit_development=# select * from posts;
+redly_development=# select * from posts;
  id | title | link | body | created_at | updated_at
 ----+-------+------+------+------------+------------
 (0 rows)

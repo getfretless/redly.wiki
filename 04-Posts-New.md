@@ -130,7 +130,7 @@ _app/views/posts/new.html.erb_
 Let's load the page in our browser so that we hit the `binding.pry` statement. Then look in the Terminal tab containing your server output.
 
 ```shell
-From: /Users/dstrus/elevenfifty/elevennit/app/views/posts/new.html.erb @ line 2 ActionView::CompiledTemplates#_app_views_posts_new_html_erb___1954854343935055900_70325242377140:
+From: /Users/dstrus/elevenfifty/redly/app/views/posts/new.html.erb @ line 2 ActionView::CompiledTemplates#_app_views_posts_new_html_erb___1954854343935055900_70325242377140:
 
     1: <%= form_for @post do |f| %>
  => 2: <% binding.pry %>
@@ -326,7 +326,7 @@ Now let's refresh the page, when you are asked to confirm form resubmission, cho
 In our server output, we see that we've hit `pry`.
 
 ```shell
-From: /Users/dstrus/elevenfifty/elevennit/app/controllers/posts_controller.rb @ line 12 PostsController#create:
+From: /Users/dstrus/elevenfifty/redly/app/controllers/posts_controller.rb @ line 12 PostsController#create:
 
     11: def create
  => 12:   binding.pry
@@ -403,7 +403,7 @@ Very good. Now let's quit `pry` (`Ctrl+D`) and see what happens.
 
 > Template is missing
 
-> Missing template posts/create, application/create with {:locale=>[:en], :formats=>[:html], :variants=>[], :handlers=>[:erb, :builder, :raw, :ruby, :coffee, :jbuilder]}. Searched in: * "/Users/dstrus/elevenfifty/elevennit/app/views"
+> Missing template posts/create, application/create with {:locale=>[:en], :formats=>[:html], :variants=>[], :handlers=>[:erb, :builder, :raw, :ruby, :coffee, :jbuilder]}. Searched in: * "/Users/dstrus/elevenfifty/redly/app/views"
 
 We don't have a view to render. So let's be sure to fix that when we take what we learned in `pry` and apply it in the controller.
 

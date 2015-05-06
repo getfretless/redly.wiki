@@ -76,7 +76,7 @@ Now, you may notice, there's no way to get back to `/posts` from here. Let's edi
 _app/views/layouts/application.html.erb_
 ```erb
       <header>
-        <div class="well"><%= link_to 'Elevennit', root_path %></div>
+        <div class="well"><%= link_to 'Redly', root_path %></div>
       </header>
 ```
 
@@ -86,3 +86,5 @@ We can now get to the two pages of our app, so let's commit our changes. Don't f
 $ git add .
 $ git commit -m "Add header and sidebar navigation for posts."
 ```
+
+### [[Next: Style|06 Style]]

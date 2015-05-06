@@ -44,7 +44,7 @@ We've wrapped our lonely old `yield` inside some elements, some of which have be
 
 If we refresh our page, we'll see a layout that includes a header, a main content area, a right sidebar, and a footer. The entire layout is contained in a box that doesn't fill the entire width of the screen, which is a Bootstrap default that is less-than-ideal here. As a quick solution for that, we'll add a custom style.
 
-Create a new file in _app/assets/stylesheets_ called _style.css.scss_. This file will hold our custom styles for this project. You could put these styles directly in _application.css.scss_, but we recommend that you don't.
+Create a new file in _app/assets/stylesheets_ called _style.scss_. This file will hold our custom styles for this project. You could put these styles directly in _application.scss_, but we recommend that you don't.
 
 Put the following in your custom stylesheet:
 
@@ -79,7 +79,7 @@ _app/views/layouts/application.html.erb_
   <div class="row">
     <div class="col-xs-12">
       <header>
-        <div class="well">Elevennit</div>
+        <div class="well">Redly</div>
       </header>
     </div>
   </div>
@@ -113,7 +113,7 @@ There's a fair amount of trickery that goes into making the footer behave the wa
 
 In any case, we need to add some rules to the top of our stylesheet to make it work:
 
-_app/assets/stylesheets/style.css.scss_
+_app/assets/stylesheets/style.scss_
 ```scss
 * {
   margin: 0;
@@ -155,7 +155,7 @@ Now it looks acceptible. Let's go ahead and replace that "header" and "footer" p
 
 ```erb
       <header>
-        <div class="well">Elevennit</div>
+        <div class="well">Redly</div>
       </header>
 ```
 
