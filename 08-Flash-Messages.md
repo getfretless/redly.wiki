@@ -204,3 +204,5 @@ If you like what you see, let's commit our changes. Don't forget to check your g
 $ git add .
 $ git commit -m "Display flash messages upon saving (or failing to save) posts."
 ```
+
+### [[Next: Presence Validation|09 Presence Validation]]
