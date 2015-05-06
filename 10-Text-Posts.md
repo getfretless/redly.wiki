@@ -136,7 +136,7 @@ $ bin/rails rake db:migrate
 
 The output won't look any different than it did before. But try poking around at your existing posts in the Rails console (exit the console and restart it first). You should find that your existing posts have values for `post_type`, unless they had blank values for both `link` and `body`.
 
-Notice the use of the `save!` method on our Active Record model. While `save` will return false if the record fails to save, `save!` will raise an exception. When run as part of a database transaction, the exception will rollback the entire transaction. Migrations are always executed in a transaction, so the migration will fail should there be a problem updating existing data. 
+Notice the use of the `save!` method on our Active Record model. While `save` will return false if the record fails to save, `save!` will raise an exception. When run as part of a database transaction, the exception will rollback the entire transaction. Migrations are always executed in a transaction, so the migration will fail should there be a problem updating existing data.
 
 Now we need to update our model to treat `post_type` as an `enum`, rather than a normal integer.
 
@@ -344,3 +344,5 @@ Try it out. All good? Let's commit again.
 $ git add .
 $ git commit -m "Add conditional validations for links and text posts."
 ```
+
+### [[Next: Form and Flash Styles|11 Form and Flash Styles]]
