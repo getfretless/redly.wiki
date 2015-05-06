@@ -153,3 +153,5 @@ Lovely! Let's commit our changes. Don't forget to check your git status, and may
 $ git add .
 $ git commit -m "Style header, main content, sidebar, and footer."
 ```
+
+### [[Next: Length Validation|07 Length Validation]]
