@@ -202,3 +202,5 @@ Shall we commit?
 $ git add .
 $ git commit -m "Use a helper method to load categories for navigation."
 ```
+
+### [[Next: Default Scope|21 Default Scope]]
