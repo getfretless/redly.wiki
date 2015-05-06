@@ -454,3 +454,5 @@ That's progress! Let commit our changes before we go any further. Don't forget t
 $ git add .
 $ git commit -m "Create posts."
 ```
+
+### [[Next: Post Navigation|05 Post Navigation]]
