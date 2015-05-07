@@ -121,3 +121,5 @@ Does everything check out? Let's commit.
 $ git add .
 $ git commit -m "Paginate posts."
 ```
+
+### [[Next: Authentication|23 Authentication]]
