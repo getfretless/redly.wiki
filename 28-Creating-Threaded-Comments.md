@@ -2,7 +2,7 @@ It's time for threaded comments. In the words of Sir Martin of Lawrence, "[Poop]
 
 We'll start with _creating_ threaded comments.
 
-We'll update `CommentsController` to assign `parent_id` to new comments from params. We do not need to _permit_ this parameter, but it won't be mass-assigned.
+We'll update `CommentsController` to assign `parent_id` to new comments from params. We do not need to _permit_ this parameter, because it won't be mass-assigned.
 
 _app/controllers/comments_controller.rb_
 ```ruby
