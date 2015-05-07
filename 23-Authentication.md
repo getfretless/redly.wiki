@@ -268,7 +268,7 @@ _app/views/layouts/application.html.erb_
 ```erb
       <header>
         <%= link_to 'Redly', posts_path %>
-        <div id="session-actions">
+        <div id="session_actions">
           <%= link_to 'logout', destroy_user_session_path, method: :delete %>
         </div>
       </header>
@@ -278,7 +278,7 @@ And we'll add a little style.
 
 _app/assets/stylesheets/style.scss_
 ```scss
-#session-actions {
+#session_actions {
   position: absolute;
   right: 0px;
   bottom: 0px;

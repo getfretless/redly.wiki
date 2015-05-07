@@ -65,7 +65,7 @@ Let's add a default scope to the `Comment` model so comments are displayed in ch
 
 _app/models/comment.rb_
 ```ruby
-  default_scope { order('created_at ASC') }
+  default_scope { order(:created_at) }
 ```
 
 Does everything look OK? Let's add a `comments` link to posts' action links. Among other things, it will provide a way to get to the show page for a _link_ post. Let's make it the first link in that section.

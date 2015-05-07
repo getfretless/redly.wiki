@@ -10,7 +10,7 @@ _add_user_id_to_posts.rb_
 ```ruby
 class AddUserIdToPosts < ActiveRecord::Migration
   def change
-    add_reference :posts, :user, index:true
+    add_reference :posts, :user, index: true
   end
 end
 ```

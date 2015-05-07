@@ -19,8 +19,6 @@ $ bin/rails rails generate acts_as_commentable_with_threading_migration
       create  app/models/comment.rb
 ```
 
-On my machine, the generator failed to include the `.rb` file extension on the migration. Double-check on your machine, rename as necessary, and migrate the database.
-
 ```shell
 $ bin/rails rake db:migrate
 == 20141106191339 ActsAsCommentableWithThreadingMigration: migrating ==========
@@ -84,14 +82,16 @@ Let's add a comment form to our view, below our post partials.
 
 _app/views/posts.show.html.erb_
 ```erb
-  <%= form_for @comment, html: { class: 'comment' } do |f| %>
-    <fieldset>
-      <%= f.label :body, 'Add a comment' %><br />
-      <%= f.text_area :body %>
-    </fieldset>
-    <%= f.hidden_field :commentable_type %>
-    <%= f.hidden_field :commentable_id %>
-    <%= f.submit class: 'btn btn-default' %>
+  <% if user_signed_in? %>
+    <%= form_for @comment, html: { class: 'comment' } do |f| %>
+      <fieldset>
+        <%= f.label :body, 'Add a comment' %><br />
+        <%= f.text_area :body %>
+      </fieldset>
+      <%= f.hidden_field :commentable_type %>
+      <%= f.hidden_field :commentable_id %>
+      <%= f.submit class: 'btn btn-default' %>
+    <% end %>
   <% end %>
 ```
 
@@ -117,7 +117,7 @@ _app/controller/posts_controller.rb_
 ```ruby
   def show
     @post = Post.find params[:id]
-    @comment = Comment.build_from(@post, current_user.id, '')
+    @comment = Comment.build_from(@post, current_user.id, '') if user_signed_in?
   end
 ```
 
